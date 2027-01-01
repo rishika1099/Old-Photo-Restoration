@@ -1,5 +1,9 @@
 # PhotoRevive | Photo restoration
 
+**Subject**  Digital Image Processing
+
+**Concepts**  Top-hat filtering, Telea inpainting, contrast stretching and sharpening
+
 Repair narrow scratches and restore contrast in faded photographs.
 
 **[Open the interactive demo](https://rishika1099.github.io/Old-Photo-Restoration/)**
