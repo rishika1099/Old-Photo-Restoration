@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>PhotoRevive | Photo restoration</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="36" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="currentColor" />
+        <circle
+          cx="20"
+          cy="20"
+          r="11"
+          stroke="var(--mint)"
+          stroke-width="4"
+          fill="none"
+        />
+        <path d="M20 7v26" stroke="var(--mint)" stroke-width="4" /></svg
+      >PhotoRevive
+    </div>
+    <a id="repo" href="https://github.com/rishika1099/Old-Photo-Restoration"
+      >Source code ↗</a
+    >
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>Photo restoration</h1>
+        <p>
+          Repair narrow scratches and restore contrast in faded photographs.
+        </p>
+      </div>
+      <button id="upload">
+        <svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="2"
+        >
+          <path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6" /></svg
+        >Open image
+      </button>
+      <input
+        hidden
+        type="file"
+        id="file"
+        accept="image/png,image/jpeg,image/webp"
+      />
+    </section>
+    <div class="layout">
+      <section class="stage">
+        <div id="preview">
+          <img id="before" src="sample.jpg" alt="Source image" /><img
+            id="after"
+            src="preview.png"
+            alt="Processed result"
+          />
+          <span class="badge">Original</span
+          ><span class="badge right">Result</span>
+          <div id="divider"><b>‹ ›</b></div>
+          <input
+            aria-label="Compare original and result"
+            id="split"
+            type="range"
+            value="42"
+            min="0"
+            max="100"
+          />
+        </div>
+        <div class="toolbar">
+          <button id="sample">Use sample</button>
+          <div class="tabs">
+            <button id="compare" aria-pressed="true">Compare</button
+            ><button id="result" aria-pressed="false">Result</button>
+          </div>
+        </div>
+      </section>
+      <aside>
+        <div class="row">
+          <h2>Adjustments</h2>
+          <button id="reset">Reset</button>
+        </div>
+        <div id="controls"></div>
+        <div class="status" role="status" id="status">
+          1.91% of pixels marked for repair
+        </div>
+        <div class="actions">
+          <a id="download" download="PhotoRevive.png" href="preview.png"
+            >Download PNG ↓</a
+          ><a id="extra" hidden></a>
+        </div>
+      </aside>
+    </div>
+    <footer>
+      <p>
+        Works best on thin bright scratches. Inspect the preview for lost
+        details before downloading. Repairs estimate missing pixels from their
+        surroundings.
+      </p>
+      <p>
+        Drop a JPG, PNG or WebP here. Images stay in your browser. Maximum
+        working edge 1600 px.
+      </p>
+    </footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</html>
