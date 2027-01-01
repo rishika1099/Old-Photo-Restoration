@@ -24,6 +24,22 @@ flowchart TD
     N0 --> N3
 ```
 
+## How Python and OpenCV work in this app
+
+The [browser worker](worker.js) loads Python through Pyodide, converts browser pixels into a NumPy array and calls `process()` in [engine.py](engine.py) with the slider values. OpenCV processes the image off the main interface thread. The worker sends a PNG preview back to the page.
+
+**Increase scratch repair**
+
+1. Python uses a white top-hat filter to isolate narrow bright marks. Raising the repair setting lowers the threshold for adding pixels to the mask.
+2. OpenCV’s Telea algorithm fills masked pixels using nearby image information. A wider mask can also replace real highlights.
+3. Python applies median filtering, contrast stretching and sharpening to the repaired image.
+
+From [engine.py](engine.py#L30)
+
+```python
+fixed = cv2.inpaint(img, mask, 3, cv2.INPAINT_TELEA)
+```
+
 ## Method
 
 Use a white top-hat filter to propose a mask for narrow bright defects. Telea inpainting fills the mask, followed by median filtering, percentile stretching and sharpening. Real highlights can be mistaken for defects.
