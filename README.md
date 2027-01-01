@@ -16,6 +16,14 @@ Drag the divider, adjust the controls, or open your own image. Download the resu
 
 1.91% of pixels marked for repair
 
+## Workflow and architecture
+
+```mermaid
+flowchart TD
+    N0["Faded photo"] --> N1["White top-hat filter"] --> N2["Bright scratch mask"] --> N3["Telea inpainting"] --> N4["Median filter and stretch contrast"] --> N5["Sharpen and export PNG"]
+    N0 --> N3
+```
+
 ## Method
 
 Use a white top-hat filter to propose a mask for narrow bright defects. Telea inpainting fills the mask, followed by median filtering, percentile stretching and sharpening. Real highlights can be mistaken for defects.
